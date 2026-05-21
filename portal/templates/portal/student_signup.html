@@ -1,0 +1,60 @@
+{% extends "portal/base.html" %}
+
+{% block title %}Student Signup{% endblock %}
+
+{% block content %}
+<section class="panel" style="max-width:520px;margin:0 auto;">
+    <h1 class="h3 text-center mb-3">Student Signup</h1>
+    <p class="muted text-center">Create a student account to submit your details form.</p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <div class="mb-3">
+            <label class="form-label">Username</label>
+            {{ form.username }}
+            {{ form.username.errors }}
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Full Name</label>
+            {{ form.full_name }}
+            {{ form.full_name.errors }}
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Register Number</label>
+            {{ form.register_number }}
+            {{ form.register_number.errors }}
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Course</label>
+            {{ form.course }}
+            {{ form.course.errors }}
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Email</label>
+            {{ form.email }}
+            {{ form.email.errors }}
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Password</label>
+            {{ form.password1 }}
+            <div class="form-help">Use a strong password with letters and numbers.</div>
+            {{ form.password1.errors }}
+        </div>
+
+        <div class="mb-4">
+            <label class="form-label">Confirm Password</label>
+            {{ form.password2 }}
+            {{ form.password2.errors }}
+        </div>
+
+        <button type="submit" class="btn btn-success w-100">Create Student Account</button>
+        <a href="{% url 'login' %}" class="back-btn full mt-3">Back to Login</a>
+    </form>
+</section>
+{% endblock %}
