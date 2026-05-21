@@ -1,0 +1,26 @@
+{% extends "portal/base.html" %}
+
+{% block title %}Student Portal Home{% endblock %}
+
+{% block content %}
+<section class="panel">
+    <div class="text-center mb-4">
+        <h1>Student Management Portal</h1>
+        <p class="muted mb-0">Use one login page. Staff accounts open the student list, and student accounts open their own details form.</p>
+    </div>
+
+    <div class="choice-grid">
+        <div class="choice-card">
+            <h3>Login</h3>
+            <p class="muted">Enter your username, password, and captcha. Your account role decides the dashboard.</p>
+            <a href="{% url 'login' %}" class="btn btn-primary">Open Login</a>
+        </div>
+
+        <div class="choice-card">
+            <h3>Student Signup</h3>
+            <p class="muted">New students can create a view-only account.</p>
+            <a href="{% url 'student_signup' %}" class="btn btn-success">Create Student Account</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

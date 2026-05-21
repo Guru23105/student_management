@@ -1,0 +1,64 @@
+{% extends "portal/base.html" %}
+
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<section class="panel" style="max-width:480px;margin:0 auto;">
+    <h1 class="h3 text-center mb-3">Login</h1>
+    <p class="muted text-center">Staff accounts open the student list. Student accounts open their own details form.</p>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-danger">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    {% if form.non_field_errors %}
+        <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <div class="mb-3">
+            <label class="form-label">Username</label>
+            {{ form.username }}
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Password</label>
+            {{ form.password }}
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Enter Captcha</label>
+            <div class="captcha-row">
+                <div class="captcha-tools">
+                    {{ form.captcha }}
+                    <button type="button" class="captcha-refresh" id="refresh-captcha-btn">
+                        &#8635;
+                    </button>
+                </div>
+            </div>
+            {{ form.captcha.errors }}
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">Login</button>
+        <div class="text-center mt-3">
+            <a href="{% url 'password_reset' %}" class="text-decoration-none">Forgot password?</a>
+        </div>
+    </form>
+</section>
+
+<script>
+document.getElementById("refresh-captcha-btn").addEventListener("click", function(){
+    fetch("{% url 'refresh_captcha' %}")
+    .then(response => response.json())
+    .then(data => {
+        document.querySelector(".captcha").src = data.image_url;
+        document.getElementById("id_captcha_0").value = data.key;
+        document.getElementById("id_captcha_1").value = "";
+    });
+});
+</script>
+{% endblock %}
